@@ -4,44 +4,84 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BeatSync Personal</title>
+
   <link rel="stylesheet" href="style.css" />
+
   <script src="/socket.io/socket.io.js"></script>
   <script src="client.js" defer></script>
+  <script src="mesh.js" defer></script>
+  <script src="talkover.js" defer></script>
 </head>
-<body>
-  <div class="app">
 
+<body>
+
+  <!-- ── Join Overlay ───────────────────────────────────────────────────── -->
+  <div id="join-overlay" class="join-overlay">
+    <div class="overlay-content">
+      <div class="overlay-icon">📻</div>
+
+      <h1>Campus Radio</h1>
+      <p>The broadcast is live.</p>
+
+      <button class="btn-join" onclick="joinBroadcast()">
+        Tap to Tune In
+      </button>
+
+      <span class="overlay-small">
+        Audio starts after tapping because mobile browsers require it.
+      </span>
+    </div>
+  </div>
+
+  <!-- ── Main App ───────────────────────────────────────────────────────── -->
+  <div class="app" id="main-app" style="display: none;">
+
+    <!-- Header -->
     <header class="header">
       <div class="header-left">
         <span class="logo">🎵</span>
         <h1>BeatSync</h1>
+
         <span class="sync-badge" id="sync-badge">Syncing...</span>
+        <span class="role-badge" id="role-badge"></span>
+        <span class="mesh-badge" id="mesh-peers" style="display:none"></span>
       </div>
+
       <div class="header-right">
         <span class="device-count" id="device-count">1 device</span>
       </div>
     </header>
 
+    <!-- Now Playing -->
     <section class="now-playing-card" id="now-playing-card">
       <div class="np-art">
         <div class="np-art-inner">
           <div class="vinyl" id="vinyl">🎵</div>
         </div>
       </div>
+
       <div class="np-info">
         <p class="np-label">NOW PLAYING</p>
         <h2 class="np-title" id="np-title">Nothing playing yet</h2>
-        <div class="np-controls">
+
+        <!-- Host-only controls -->
+        <div class="np-controls host-only" style="display: none;">
           <button class="btn-skip" onclick="skip()">⏭ Skip</button>
         </div>
+
         <div class="progress-bar-wrap">
           <div class="progress-bar" id="progress-bar"></div>
         </div>
       </div>
     </section>
 
-    <section class="add-section">
+    <!-- Listener live badge after joining -->
+    <div id="guest-status" class="guest-status" style="display: none;"></div>
+
+    <!-- Add Music — host only -->
+    <section class="add-section host-only" style="display: none;">
       <h3>Add Music</h3>
+
       <div class="add-row">
         <input
           type="text"
@@ -49,18 +89,24 @@
           placeholder="Paste a YouTube video or playlist URL…"
           onkeydown="if(event.key==='Enter') add()"
         />
+
         <button class="btn-add" onclick="add()">＋ Add</button>
       </div>
-      <div id="status-bar" class="status-bar hidden"></div>
     </section>
 
+    <!-- Global status bar -->
+    <div id="status-bar" class="status-bar hidden"></div>
+
+    <!-- Queue -->
     <section class="queue-section">
       <h3>Up Next <span class="queue-count" id="queue-count"></span></h3>
+
       <ol id="queue-list" class="queue-list">
-        <li class="queue-empty">Queue is empty — add some songs above!</li>
+        <li class="queue-empty">Queue is empty</li>
       </ol>
     </section>
 
   </div>
+
 </body>
 </html>

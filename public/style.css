@@ -11,8 +11,14 @@
   --radius: 12px;
 }
 
-html, body {
-  height: 100%;
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -20,18 +26,107 @@ html, body {
   line-height: 1.5;
 }
 
-/* ── App Shell ────────────────────────────────────────────────────────────── */
+/* ── Join Overlay ───────────────────────────────────────────────────────── */
+
+.join-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(29, 185, 84, 0.16), transparent 35%),
+    #0b0b0b;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  padding: 1.5rem;
+}
+
+.overlay-content {
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+.overlay-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: floatRadio 3s ease-in-out infinite;
+}
+
+.overlay-content h1 {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+}
+
+.overlay-content p {
+  color: #aaa;
+  font-size: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.btn-join {
+  width: 100%;
+  min-height: 72px;
+  background: linear-gradient(135deg, #1db954, #15a046);
+  color: #000;
+  border: none;
+  padding: 1rem 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 36px rgba(29, 185, 84, 0.38);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-join:active {
+  transform: scale(0.96);
+  box-shadow: 0 4px 18px rgba(29, 185, 84, 0.3);
+}
+
+.overlay-small {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: #666;
+}
+
+@keyframes floatRadio {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ── App Shell ───────────────────────────────────────────────────────────── */
+
 .app {
   max-width: 680px;
   margin: 0 auto;
   padding: 1rem 1rem 3rem;
 }
 
-/* ── Header ───────────────────────────────────────────────────────────────── */
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   padding: 1rem 0 1.5rem;
   border-bottom: 1px solid var(--border);
   margin-bottom: 1.5rem;
@@ -41,6 +136,14 @@ html, body {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  min-width: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .logo {
@@ -51,15 +154,23 @@ html, body {
   font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.sync-badge,
+.role-badge,
+.mesh-badge {
+  font-size: 0.65rem;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid var(--border);
 }
 
 .sync-badge {
-  font-size: 0.7rem;
-  padding: 2px 8px;
-  border-radius: 99px;
   background: var(--surface2);
   color: var(--muted);
-  border: 1px solid var(--border);
 }
 
 .sync-badge.synced {
@@ -68,12 +179,34 @@ html, body {
   border-color: var(--accent-dim);
 }
 
+.role-badge.host {
+  background: #2a1f00;
+  color: #fbbf24;
+  border-color: #78450a;
+}
+
+.role-badge.guest {
+  background: #1a1a2e;
+  color: #818cf8;
+  border-color: #3730a3;
+}
+
+.mesh-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #10172a;
+  color: #60a5fa;
+  border-color: #1d4ed8;
+}
+
 .device-count {
   font-size: 0.8rem;
   color: var(--muted);
+  white-space: nowrap;
 }
 
-/* ── Now Playing Card ─────────────────────────────────────────────────────── */
+/* ── Now Playing Card ───────────────────────────────────────────────────── */
+
 .now-playing-card {
   display: flex;
   gap: 1.2rem;
@@ -120,8 +253,13 @@ html, body {
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .np-info {
@@ -137,6 +275,7 @@ html, body {
   letter-spacing: 0.1em;
   color: var(--accent);
   font-weight: 600;
+  margin: 0;
 }
 
 .np-title {
@@ -146,6 +285,7 @@ html, body {
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--text);
+  margin: 0;
 }
 
 .np-controls {
@@ -185,7 +325,94 @@ html, body {
   transition: width 0.5s linear;
 }
 
-/* ── Add Section ──────────────────────────────────────────────────────────── */
+/* ── Guest Live Badge ───────────────────────────────────────────────────── */
+
+.guest-status,
+.listener-voice-status {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.audio-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #0a2118;
+  color: var(--accent);
+  border: 1px solid rgba(29, 185, 84, 0.45);
+  animation: softPulse 2.5s ease-in-out infinite;
+}
+
+.voice-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #2e0d0d;
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  animation: softPulse 2s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* ── Talk Over / DJ Mic ─────────────────────────────────────────────────── */
+
+.talkover-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: -0.5rem 0 1.5rem;
+}
+
+.talkover-btn {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+.talkover-btn:hover {
+  background: var(--border);
+}
+
+.talkover-btn:active {
+  transform: scale(0.96);
+}
+
+.talkover-btn.live {
+  background: #b91c1c;
+  color: white;
+  border-color: #ef4444;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+}
+
+.talkover-status {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ── Add Section ────────────────────────────────────────────────────────── */
+
 .add-section {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -200,7 +427,7 @@ html, body {
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-bottom: 0.75rem;
+  margin: 0 0 0.75rem;
 }
 
 .add-row {
@@ -210,6 +437,7 @@ html, body {
 
 .add-row input {
   flex: 1;
+  min-width: 0;
   background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -245,9 +473,10 @@ html, body {
   background: #22d460;
 }
 
-/* ── Status Bar ───────────────────────────────────────────────────────────── */
+/* ── Status Bar ─────────────────────────────────────────────────────────── */
+
 .status-bar {
-  margin-top: 0.75rem;
+  margin-bottom: 1rem;
   font-size: 0.82rem;
   padding: 0.4rem 0.75rem;
   border-radius: 6px;
@@ -276,7 +505,8 @@ html, body {
   border-color: #5e1e1e;
 }
 
-/* ── Queue Section ────────────────────────────────────────────────────────── */
+/* ── Queue Section ──────────────────────────────────────────────────────── */
+
 .queue-section {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -290,7 +520,7 @@ html, body {
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-bottom: 0.75rem;
+  margin: 0 0 0.75rem;
 }
 
 .queue-count {
@@ -303,6 +533,8 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  padding: 0;
+  margin: 0;
 }
 
 .queue-empty {
@@ -358,22 +590,31 @@ html, body {
   background: #2e0d0d;
 }
 
-/* ── Mobile Responsive ────────────────────────────────────────────────────── */
+/* ── Mobile Responsive ──────────────────────────────────────────────────── */
+
 @media (max-width: 500px) {
+  .header {
+    align-items: flex-start;
+  }
+
+  .header-left {
+    flex-wrap: wrap;
+  }
+
   .now-playing-card {
     flex-direction: column;
     align-items: center;
     text-align: center;
   }
-  
+
   .np-title {
     white-space: normal;
   }
-  
+
   .add-row {
     flex-direction: column;
   }
-  
+
   .btn-add {
     width: 100%;
   }
